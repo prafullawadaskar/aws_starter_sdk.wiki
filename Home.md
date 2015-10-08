@@ -65,16 +65,30 @@ Please perform the following steps
 * To begin, please supply power to your starter kit by connecting the USB-to-miniUSB cable between the starter kit and your PC/Mac. 
 * The starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network.
 * Once the connection is established, launch a browser and enter the URL http://192.168.10.1. This will launch a WebApp based configuration wizard for configuring the starter kit.
+
+![Starter Kit Home Page](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevHomePage.png)
+
 * The first step of the configuration is to program the AWS settings that we created in *Configuring your AWS IoT Service*. Please refer to the following screenshot. Fill-out the following entries on the web page:
+  * Thing Name: Please enter the thing name of the thing that you created above.
+  * Region: Please enter the applicable region settings for your AWS account, for example, us-east-1 or us-west-2.
   * Certificate: This is the certificate file, publickey.pem, that was created above.
   * Private Key: This is the private key file, privatekey.pem, that was created above.
-  * Region: Please enter the applicable region settings for your AWS account, for example, us-east-1 or us-west-2.
-  * Thing Name: Please enter the thing name of the thing that you created above.
+
+![Starter Kit AWS Configuration](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevAmazonConfig.png)
+
 * The second step of the configuration is to program the home network credentials. Please refer to the following screenshot.
   * Select the target home network from the list of networks that is provided
+
+![Starter Kit Select Network](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevNetworkSelect.png)
+
   * Please enter the passphrase for your home network
+
+![Starter Kit Network Passphrase](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevNetworkPass.png)
+
 * The starter kit will now make connection attempts to the configured home network.
 * Once the starter kit is connected to the home network, the starter kit will connect with the AWS IoT service.
+
+![Starter Kit Configuration Done](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevConfigDone.png)
 
 ### Working with Thing Shadows (Simulate an app)
 
