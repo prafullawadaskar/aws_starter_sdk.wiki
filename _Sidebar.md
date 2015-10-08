@@ -1,0 +1,6 @@
+* [Marvell's AWS IoT Starter Kit] (https://github.com/marvell-iot/aws_starter_sdk/wiki#marvells-aws-iot-starter-kit)
+   * [Getting Started] (https://github.com/marvell-iot/aws_starter_sdk/wiki#getting-started)
+      * [Configuring your AWS IoT Service] (https://github.com/marvell-iot/aws_starter_sdk/wiki#configuring-your-aws-iot-service)
+      * [Configuring the starter kit] (https://github.com/marvell-iot/aws_starter_sdk/wiki#configuring-the-starter-kit)
+      * [Thing Shadows - Simulating an app] (https://github.com/marvell-iot/aws_starter_sdk/wiki#working-with-thing-shadows-simulating-an-app)
+      * [What more?] (https://github.com/marvell-iot/aws_starter_sdk/wiki#what-more)
