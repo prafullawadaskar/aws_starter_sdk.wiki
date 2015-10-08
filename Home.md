@@ -122,3 +122,6 @@ In the steps below, we simulate an app controlling the starter kit, by using AWS
 We have also configured another push-button on the board (pb_lambda). This button also reports the button press counts to the AWS IoT service.
 
 Why don't you go ahead and configure AWS IoT Rules to trigger an AWS Lambda function on this button-press. Its a quick way to build [Amazon Dash](http://www.amazon.com/oc/dash-button) like buttons right away! :v:
+
+### Reset to Factory Defaults
+You can reset the starter kit to factory default settings by press-and-hold the input push-button, GPIO_24 (pb_lambda) for more than 10 seconds. The two yellow LEDs will blink simultaneously once to indicate that the reset to factory action has been registered.
