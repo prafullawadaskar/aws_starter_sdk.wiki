@@ -90,9 +90,13 @@ Please perform the following steps
 
 ![Starter Kit Configuration Done](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevConfigDone.png)
 
-### Working with Thing Shadows (Simulate an app)
+### Working with Thing Shadows (Simulating an app)
 
-The starter kit synchronizes the states of one push-button and one LED with the AWS IoT service. In the steps below, we simulate an app controlling the starter kit, by using AWS IoT Console.
+The starter kit synchronizes the states of one push-button and one LED with the AWS IoT service. 
+
+![88MW302 Development Board](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/RD-88MW302-A0-V2%20wo%20shield.jpeg)
+
+In the steps below, we simulate an app controlling the starter kit, by using AWS IoT Console.
 
 * Pressing the push-button marked GPIO_26, will increment a counter. Whenever the counter is incremented, the latest value of the counter is published to the AWS IoT Service. The AWS IoT service expects all state _reported_ by the device to be captured in the 'reported' JSON composite object. For example in our scenario, the starter kit reports the following value to the AWS IoT service.
 ```json
@@ -112,3 +116,8 @@ The starter kit synchronizes the states of one push-button and one LED with the 
 ![Update State](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/UpdateState.png)
 
 * A remote app can also update this value by writing to the REST API endpoint as shown in the Details section of the thing.
+
+### What more?
+We have also configured another push-button on the board (pb_lambda). This button also reports the button press counts to the AWS IoT service.
+
+Why don't you go ahead and configure AWS IoT Rules to trigger an AWS Lambda function on this button-press. Its a quick way to build [Amazon Dash](http://www.amazon.com/oc/dash-button) like buttons right away! :v:
