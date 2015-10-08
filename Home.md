@@ -1,5 +1,5 @@
 # Welcome!
-Thanks for trying out Marvell's AWS IoT Starter Kit. This document will quickly set you up for using Marvell's  starter kit with AWS IoT Services.
+Thanks for trying out Marvell's AWS IoT Starter Kit :+1:. This document will quickly set you up for using Marvell's  starter kit with AWS IoT Services.
 
 ## Marvell's AWS IoT Starter Kit
 
@@ -8,7 +8,7 @@ Marvell's AWS IoT Starter Kit has the following contents:
 * USB to mini-USB Cable
 ![88MW302 Development Board](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/RD-88MW302-A0-V2%20wo%20shield.jpeg)
 
-Marvell's AWS IoT Starter SDK can be use to build and flash firmware on the starter kit. Using Marvell's AWS IoT SDK, it is extremely easy to create Internet-of-Things enabled devices communicating with AWS IoT service, in a very short amount of time.
+Marvell's AWS IoT Starter SDK can be used to build and flash firmware on the starter kit. Using Marvell's AWS IoT SDK, it is extremely easy to create Internet-of-Things enabled devices communicating with AWS IoT service, in a very short amount of time. 
 
 ## Getting Started
 
