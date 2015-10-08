@@ -6,6 +6,7 @@ Thanks for trying out Marvell's AWS IoT Starter Kit. This document will quickly 
 Marvell's AWS IoT Starter Kit has the following contents:
 * Marvell 88MW302 Development Board
 * USB to mini-USB Cable
+![88MW302 Development Board](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/RD-88MW302-A0-V2%20wo%20shield.jpeg)
 
 Marvell's AWS IoT Starter SDK can be use to build and flash firmware on the starter kit. Using Marvell's AWS IoT SDK, it is extremely easy to create Internet-of-Things enabled devices communicating with AWS IoT service, in a very short amount of time.
 
@@ -63,7 +64,7 @@ As a first step, lets get the basic configuration for your starter kit going. Ba
 
 Please perform the following steps
 * To begin, please supply power to your starter kit by connecting the USB-to-miniUSB cable between the starter kit and your PC/Mac. 
-* The starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network.
+* The starter kit will now have a slow blinking yellow LED. This indicates that the starter kit is in a provisioning mode. In this mode, the starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network. You can connect to this network and configure the starter kit to connect with your home network and your AWS IoT service.
 * Once the connection is established, launch a browser and enter the URL http://192.168.10.1. This will launch a WebApp based configuration wizard for configuring the starter kit.
 
 ![Starter Kit Home Page](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevHomePage.png)
@@ -85,8 +86,8 @@ Please perform the following steps
 
 ![Starter Kit Network Passphrase](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevNetworkPass.png)
 
-* The starter kit will now make connection attempts to the configured home network.
-* Once the starter kit is connected to the home network, the starter kit will connect with the AWS IoT service.
+* The starter kit will now make connection attempts to the configured home network. This is indicated by a fast blink of the yellow LED.
+* Once the starter kit successfully connects to your home network, it will have the yellow LED solid on. After connecting to the home network, the starter kit will connect with the AWS IoT service in a few seconds.
 
 ![Starter Kit Configuration Done](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevConfigDone.png)
 
