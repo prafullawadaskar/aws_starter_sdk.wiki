@@ -13,11 +13,11 @@ Marvell's AWS IoT Starter SDK can be use to build and flash firmware on the star
 ## Getting Started
 
 The Starter Kit has been pre-programmed with a simple demo that exposes some of the common functions of the AWS IoT service. The demo program showcases the following:
- - Uses the ThingShadows feature of the AWS IoT service
+ - Uses the AWS ThingShadows feature of the AWS IoT service
    - The AWS thing registry tracks the number of push-button press events on the starter kit
    - The AWS thing registry can be used for controlling the LED on/off behavior on the starter kit
- - Uses the IoT to Lambda feature
-   - A push-button press on the starter kit triggers the AWS SNS service through lambda
+ - Uses the AWS IoT to AWS Lambda feature
+   - A push-button press on the starter kit can trigger the an AWS Lambda function that takes an action
 
 The Amazon IoT User Guide provides excellent overview of the functionality offered by AWS IoT, and how it can be leveraged by the starter kit. It is advisable to read that document to get a better idea of the AWS IoT Service. This Quick Start Guide will frequently refer to the steps described in the AWS IoT User Guide wherever applicable in the flow.
 
