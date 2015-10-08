@@ -70,10 +70,10 @@ Please perform the following steps
 ![Starter Kit Home Page](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevHomePage.png)
 
 * The first step of the configuration is to program the AWS settings that we created in *Configuring your AWS IoT Service*. Please refer to the following screenshot. Fill-out the following entries on the web page:
-  * Thing Name: Please enter the thing name of the thing that you created above.
-  * Region: Please enter the applicable region settings for your AWS account, for example, us-east-1 or us-west-2.
-  * Certificate: This is the certificate file, publickey.pem, that was created above.
-  * Private Key: This is the private key file, privatekey.pem, that was created above.
+  * **Thing Name**: Please enter the thing name of the thing that you created above.
+  * **Region**: Please enter the applicable region settings for your AWS account, for example, us-east-1 or us-west-2.
+  * **Certificate**: This is the certificate file, publickey.pem, that was created above.
+  * **Private Key**: This is the private key file, privatekey.pem, that was created above.
 
 ![Starter Kit AWS Configuration](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevAmazonConfig.png)
 
