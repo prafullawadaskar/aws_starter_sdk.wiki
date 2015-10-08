@@ -25,7 +25,7 @@ The Amazon IoT User Guide provides excellent overview of the functionality offer
 Before we proceed, lets get your AWS IoT service setup. Please perform the following steps:
 
  - Create an [AWS Account] (http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AMS5.0CreatingAnAWSAccount.html).
- - In the AWS Management Console, click on AWS IoT **XXX Verify This**
+ - Go to [AWS IoT](https://aws.amazon.com/iot/) and open up the AWS IoT Dashboard
 
 ![AWS IoT Dashboard](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/IoTDashboard.png)
 
