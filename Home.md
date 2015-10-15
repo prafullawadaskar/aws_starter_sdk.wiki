@@ -64,7 +64,7 @@ As a first step, lets get the basic configuration for your starter kit going. Ba
 
 Please perform the following steps
 * To begin, please supply power to your starter kit by connecting the USB-to-miniUSB cable between the starter kit and your PC/Mac. 
-* The starter kit will now have a slow blinking yellow LED. This indicates that the starter kit is in a provisioning mode. In this mode, the starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network. You can connect to this network and configure the starter kit to connect with your home network and your AWS IoT service.
+* The starter kit will now have a slow blinking yellow LED. This indicates that the starter kit is in a provisioning mode. In this mode, the starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network. The passphrase of this network is _marvellwm_. You can connect to this network and configure the starter kit to connect with your home network and your AWS IoT service. 
 * Once the connection is established, launch a browser and enter the URL http://192.168.10.1. This will launch a WebApp based configuration wizard for configuring the starter kit.
 
 ![Starter Kit Home Page](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevHomePage.png)
