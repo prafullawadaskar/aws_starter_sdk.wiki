@@ -8,7 +8,7 @@ The Starter Kit comes pre-programmed with the aws_starter demo firmware. If you 
 ```
 $ git clone https://github.com/marvell-iot/aws_starter_sdk.git
 ```
-* The aws_starter demo is available as an image in the _releases_ section of the repository. Download this flash blob to some location, say, _/path/to/flash.blob_.
+* The aws_starter demo is available as an image in the [releases](https://github.com/marvell-iot/aws_starter_sdk/releases) section of the repository. Download the latest flash blob to some location, say, _/path/to/flash.blob_.
 * Connect the starter kit to your development host using a USB to mini-USB cable
 * Perform the following steps for flashing the aws_starter demo:
 ```
@@ -36,7 +36,7 @@ $ sudo kextutil -b com.apple.driver.AppleUSBFTDI -p AppleUSBEFTDI-6010-1
 ```
 $ git clone https://github.com/marvell-iot/aws_starter_sdk.git
 ```
-* The aws_starter demo is available as an image in the _releases_ section of the repository. Download this flash blob to some location, say, _/path/to/flash.blob_.
+* The aws_starter demo is available as an image in the [releases](https://github.com/marvell-iot/aws_starter_sdk/releases) section of the repository. Download the latest flash blob to some location, say, _/path/to/flash.blob_.
 * Connect the starter kit to your development host using a USB to mini-USB cable
 * Perform the following steps for flashing the aws_starter demo:
 ```
