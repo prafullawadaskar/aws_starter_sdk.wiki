@@ -20,7 +20,7 @@ $ sudo wmsdk/tools/OpenOCD/flash.sh -f /path/to/flash.blob
 ## Programming on a Mac
 
 ### Install OpenOCD
-* Install macports from [Macports Site](http://www.macports.org/install.php). If you prefer brew, please refer [below](https://github.com/marvell-iot/aws_starter_sdk/wiki/Flashing-the-Starter-Kit/_edit#installing-openocd-using-brew). Restart your terminal window so that it finds the port utility in its execution path. Then execute following commands in the terminal window
+* Install macports from [Macports Site](http://www.macports.org/install.php). If you prefer brew, please refer [below](https://github.com/marvell-iot/aws_starter_sdk/wiki/Flashing-the-Starter-Kit/#installing-openocd-using-brew). Restart your terminal window so that it finds the port utility in its execution path. Then execute following commands in the terminal window
 ```
 $ which port
 $ sudo port selfupdate
