@@ -1,5 +1,5 @@
 # Introduction
-Let's quickly look at how you could develop application (firmware) with the SDK.
+Let's quickly look at how you can develop application firmware with the SDK.
 
 ## Hello World!
 Let's begin with the customary Hello World! The sample code for Hello World is shown below:
@@ -60,3 +60,6 @@ Typically for using AWS IoT Shadows the following sequence of calls will be usef
    - subscribe to changes from the AWS IoT service using the aws_iot_shadow_register_delta() function. The callback registered will be called whenever the designated JSON objects are updated at the server
    - publish updates to states using the aws_publish_property_state() function
 
+
+***
+Next: [Building Firmware Images] (Building Firmware Images)
