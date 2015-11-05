@@ -7,4 +7,4 @@ The following pages will help you get started with developing with the SDK
 - [Development Host Setup] (Development Host Setup): Now that you have interacted with the Starter Kit and AWS IoT, lets get setup for development by installing any packages and drivers for your host.
 - [Developing with the SDK] (Developing with the SDK): A quick overview of the most typical functions that you would use in your application firmware, like starting Wi-Fi, and interacting with the AWS IoT service. You are now ready to begin your exciting project!
 - [Building Firmware Images] (Building Firmware Images): Build your code into firwmare images
-- [Flashing the Starter Kit] [Flashing the Starter Kit): Flash your firmware on the starter kit, and get ready to take your firmware for a spin. Merry prototyping! :+1: 
+- [Flashing the Starter Kit] (Flashing the Starter Kit): Flash your firmware on the starter kit, and get ready to take your firmware for a spin :+1: 
