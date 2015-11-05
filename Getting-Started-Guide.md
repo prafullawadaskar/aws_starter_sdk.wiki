@@ -1,22 +1,23 @@
 # Welcome!
-Thanks for trying out Marvell's AWS IoT Starter Kit. This document will quickly set you up for using Marvell's  starter kit with AWS IoT Services.
+Thanks for trying out Marvell's AWS IoT Starter Kit :+1:. This document will quickly set you up for using Marvell's  starter kit with AWS IoT Services.
 
 ## Marvell's AWS IoT Starter Kit
 
 Marvell's AWS IoT Starter Kit has the following contents:
-* Marvell 88MW300 Development Board
+* Marvell 88MW302 Development Board
 * USB to mini-USB Cable
+![88MW302 Development Board](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/RD-88MW302-A0-V2%20wo%20shield.jpeg)
 
-Marvell's AWS IoT Starter SDK can be use to build and flash firmware on the starter kit. Using Marvell's AWS IoT SDK, it is extremely easy to create Internet-of-Things enabled devices communicating with AWS IoT service, in a very short amount of time.
+Marvell's AWS IoT Starter SDK can be used to build and flash firmware on the starter kit. Using Marvell's AWS IoT SDK, it is extremely easy to create Internet-of-Things enabled devices communicating with AWS IoT service, in a very short amount of time. 
 
 ## Getting Started
 
 The Starter Kit has been pre-programmed with a simple demo that exposes some of the common functions of the AWS IoT service. The demo program showcases the following:
- - Uses the ThingShadows feature of the AWS IoT service
+ - Uses the AWS ThingShadows feature of the AWS IoT service
    - The AWS thing registry tracks the number of push-button press events on the starter kit
    - The AWS thing registry can be used for controlling the LED on/off behavior on the starter kit
- - Uses the IoT to Lambda feature
-   - A push-button press on the starter kit triggers the AWS SNS service through lambda
+ - Uses the AWS IoT to AWS Lambda feature
+   - A push-button press on the starter kit can trigger the an AWS Lambda function that takes an action
 
 The Amazon IoT User Guide provides excellent overview of the functionality offered by AWS IoT, and how it can be leveraged by the starter kit. It is advisable to read that document to get a better idea of the AWS IoT Service. This Quick Start Guide will frequently refer to the steps described in the AWS IoT User Guide wherever applicable in the flow.
 
@@ -25,7 +26,7 @@ The Amazon IoT User Guide provides excellent overview of the functionality offer
 Before we proceed, lets get your AWS IoT service setup. Please perform the following steps:
 
  - Create an [AWS Account] (http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AMS5.0CreatingAnAWSAccount.html).
- - In the AWS Management Console, click on AWS IoT **XXX Verify This**
+ - Go to [AWS IoT](https://aws.amazon.com/iot/) and open up the AWS IoT Dashboard
 
 ![AWS IoT Dashboard](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/IoTDashboard.png)
 
@@ -63,22 +64,40 @@ As a first step, lets get the basic configuration for your starter kit going. Ba
 
 Please perform the following steps
 * To begin, please supply power to your starter kit by connecting the USB-to-miniUSB cable between the starter kit and your PC/Mac. 
-* The starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network.
+* The starter kit will now have a slow blinking yellow LED. This indicates that the starter kit is in a provisioning mode. In this mode, the starter kit will launch its own network, of the form, aws_starter-WXYZ. Please connect your PC/Mac to this network. The passphrase of this network is _marvellwm_. You can connect to this network and configure the starter kit to connect with your home network and your AWS IoT service. 
 * Once the connection is established, launch a browser and enter the URL http://192.168.10.1. This will launch a WebApp based configuration wizard for configuring the starter kit.
+
+![Starter Kit Home Page](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevHomePage.png)
+
 * The first step of the configuration is to program the AWS settings that we created in *Configuring your AWS IoT Service*. Please refer to the following screenshot. Fill-out the following entries on the web page:
-  * Certificate: This is the certificate file, publickey.pem, that was created above.
-  * Private Key: This is the private key file, privatekey.pem, that was created above.
-  * Region: Please enter the applicable region settings for your AWS account, for example, us-east-1 or us-west-2.
-  * Thing Name: Please enter the thing name of the thing that you created above.
+  * **Thing Name**: Please enter the thing name of the thing that you created above.
+  * **Region**: Please enter the applicable region settings for your AWS account, for example, us-east-1 or us-west-2.
+  * **Certificate**: This is the certificate file, publickey.pem, that was created above.
+  * **Private Key**: This is the private key file, privatekey.pem, that was created above.
+
+![Starter Kit AWS Configuration](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevAmazonConfig.png)
+
 * The second step of the configuration is to program the home network credentials. Please refer to the following screenshot.
   * Select the target home network from the list of networks that is provided
+
+![Starter Kit Select Network](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevNetworkSelect.png)
+
   * Please enter the passphrase for your home network
-* The starter kit will now make connection attempts to the configured home network.
-* Once the starter kit is connected to the home network, the starter kit will connect with the AWS IoT service.
 
-### Working with Thing Shadows (Simulate an app)
+![Starter Kit Network Passphrase](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevNetworkPass.png)
 
-The starter kit synchronizes the states of one push-button and one LED with the AWS IoT service. In the steps below, we simulate an app controlling the starter kit, by using AWS IoT Console.
+* The starter kit will now make connection attempts to the configured home network. This is indicated by a fast blink of the yellow LED.
+* Once the starter kit successfully connects to your home network, it will have the yellow LED solid on. After connecting to the home network, the starter kit will connect with the AWS IoT service in a few seconds.
+
+![Starter Kit Configuration Done](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/DevConfigDone.png)
+
+### Working with Thing Shadows (Simulating an app)
+
+The starter kit synchronizes the states of one push-button and one LED with the AWS IoT service. 
+
+![88MW302 Development Board](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/RD-88MW302-A0-V2%20wo%20shield.jpeg)
+
+In the steps below, we simulate an app controlling the starter kit, by using AWS IoT Console.
 
 * Pressing the push-button marked GPIO_26, will increment a counter. Whenever the counter is incremented, the latest value of the counter is published to the AWS IoT Service. The AWS IoT service expects all state _reported_ by the device to be captured in the 'reported' JSON composite object. For example in our scenario, the starter kit reports the following value to the AWS IoT service.
 ```json
@@ -98,3 +117,11 @@ The starter kit synchronizes the states of one push-button and one LED with the 
 ![Update State](https://github.com/marvell-iot/aws_starter_sdk_wiki_images/blob/master/UpdateState.png)
 
 * A remote app can also update this value by writing to the REST API endpoint as shown in the Details section of the thing.
+
+### What more?
+We have also configured another push-button on the board (pb_lambda). This button also reports the button press counts to the AWS IoT service.
+
+Why don't you go ahead and configure AWS IoT Rules to trigger an AWS Lambda function on this button-press. Its a quick way to build [Amazon Dash](http://www.amazon.com/oc/dash-button) like buttons right away! :v:
+
+### Reset to Factory Defaults
+You can reset the starter kit to factory default settings by press-and-hold the input push-button, GPIO_24 (pb_lambda) for more than 10 seconds. The two yellow LEDs will blink simultaneously once to indicate that the reset to factory action has been registered.
