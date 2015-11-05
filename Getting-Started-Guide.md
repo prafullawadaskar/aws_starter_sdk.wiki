@@ -1,4 +1,4 @@
-Thanks for trying out Marvell's AWS IoT Starter Kit :+1:. This document will quickly set you up for using Marvell's  starter kit with AWS IoT Services.
+Thanks for trying out Marvell's AWS IoT Starter Kit :+1:. This document will quickly set you up for using Marvell's starter kit with AWS IoT Services.
 
 ## Marvell's AWS IoT Starter Kit
 
