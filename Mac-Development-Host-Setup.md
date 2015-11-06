@@ -11,14 +11,6 @@ $ sudo port selfupdate
 $ sudo port install openocd @0.9.0
 ```
 
-## Fix Driver Conflict
-* To use OpenOCD, we have to ensure that Apple's FTDI drivers are available for the USB-serial profile, while OpenOCD continues to use the JTAG interface. This can be done in the following way
-```
-$ sudo kextunload -p -b com.apple.driver.AppleUSBFTDI
-$ sudo kextutil -b com.apple.driver.AppleUSBFTDI -p AppleUSBEFTDI-6010-1
-```
-
-
 ## Installing OpenOCD (using brew)
 You may skip this section, if you have already installed OpenOCD using the ports tool above.
 
@@ -30,4 +22,11 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 ```
 $ brew info openocd
 $ brew install openocd
+```
+
+## Fix Driver Conflict
+* To use OpenOCD, we have to ensure that Apple's FTDI drivers are available for the USB-serial profile, while OpenOCD continues to use the JTAG interface. This can be done in the following way
+```
+$ sudo kextunload -p -b com.apple.driver.AppleUSBFTDI
+$ sudo kextutil -b com.apple.driver.AppleUSBFTDI -p AppleUSBEFTDI-6010-1
 ```
