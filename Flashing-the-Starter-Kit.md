@@ -11,6 +11,6 @@ $ git clone https://github.com/marvell-iot/aws_starter_sdk.git
 * Perform the following steps for flashing the aws_starter demo:
 ```
 $ cd aws_starter_sdk
-$ sudo wmsdk/tools/OpenOCD/flash.sh -f /path/to/flash.blob
+$ sudo wmsdk/tools/OpenOCD/flash.py -f /path/to/flash.blob
 ```
 * Disconnect the starter kit from the PC and you can proceed to the next section.
