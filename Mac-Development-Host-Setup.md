@@ -32,7 +32,7 @@ $ sudo kextutil -b com.apple.driver.AppleUSBFTDI -p AppleUSBEFTDI-6010-1
 ```
 
 ## Setting up Serial Console
-- Once the above settings are done, and the board is plugged in to your development host, a virtual USB device will be created for you. Please lookup the name of this device. The device will be of the form /dev/tty.usbserial<id-string>.
+- Once the above settings are done, and the board is plugged in to your development host, a virtual USB device will be created for you. Please lookup the name of this device. The device will be of the form /dev/tty.usbserial-XXXX.
 - Install any application that can read serial console (e.g. minicom) as:
 ```
 $ sudo port install minicom
@@ -40,12 +40,12 @@ $ sudo port install minicom
 - Execute minicom in setup mode (minicom –s) 
 - Go to Serial Port Setup
 - Perform the following settings:
-    | A -    Serial Device      : /dev/tty.usb-<id-string>
+    | A -    Serial Device      : /dev/tty.usbserial-XXXX
     | B – Lockfile Location     : /var/lock
     | C -   Callin Program      :
     | D -  Callout Program      :
     | E -    Bps/Par/Bits       : 115200 8N1
     | F – Hardware Flow Control : No
     | G – Software Flow Control : No
-
+```
 You can save these settings in minicom for future use. The minicom window will now show messages from the serial console.
