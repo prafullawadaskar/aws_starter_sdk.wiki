@@ -40,6 +40,7 @@ $ sudo port install minicom
 - Execute minicom in setup mode (minicom –s) 
 - Go to Serial Port Setup
 - Perform the following settings:
+```
     | A -    Serial Device      : /dev/tty.usbserial-XXXX
     | B – Lockfile Location     : /var/lock
     | C -   Callin Program      :
