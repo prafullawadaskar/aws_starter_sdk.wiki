@@ -25,10 +25,22 @@ $ brew install openocd
 ```
 
 ## Fix Driver Conflict
+
+* Check the usbserial ports using the following command 
+```
+$ ls -l  /dev/tty.usbserial*
+crw-rw-rw-  1 root  wheel   18,   6 Nov 17 09:53 /dev/tty.usbserial-142A
+crw-rw-rw-  1 root  wheel   18,   8 Nov 17 09:53 /dev/tty.usbserial-142B
+``` 
 * To use OpenOCD, we have to ensure that Apple's FTDI drivers are available for the USB-serial profile, while OpenOCD continues to use the JTAG interface. This can be done in the following way
 ```
 $ sudo kextunload -p -b com.apple.driver.AppleUSBFTDI
 $ sudo kextutil -b com.apple.driver.AppleUSBFTDI -p AppleUSBEFTDI-6010-1
+```
+* To verify that the unload has worked, rerun the ```ls``` command. You should now see only one ```usbserial``` device
+```
+$ ls -l  /dev/tty.usbserial*
+crw-rw-rw-  1 root  wheel   18,  10 Nov 17 09:56 /dev/tty.usbserial-142B
 ```
 
 ## Setting up Serial Console
