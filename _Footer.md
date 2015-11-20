@@ -1,1 +1,1 @@
-[Get The Kit](http://www.amazon.com/gp/product/B0168DLQHI) | [About The Kit](http://www.marvell.com/microcontrollers/aws-iot-starter-kit/) | [Contact Marvell](http://www.marvell.com/company/contact.jsp)
+[Get The Kit](http://www.amazon.com/gp/product/B0168DLQHI) | [About The Kit](http://www.marvell.com/microcontrollers/aws-iot-starter-kit/) | [Chat](https://gitter.im/marvell-iot/aws_starter_sdk) | [Contact Marvell](http://www.marvell.com/company/contact.jsp)
