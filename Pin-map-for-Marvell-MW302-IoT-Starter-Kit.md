@@ -1,5 +1,6 @@
 <a href = "https://raw.githubusercontent.com/marvell-iot/aws_starter_sdk_wiki_images/master/PinMap.png"> ![PinMap](https://raw.githubusercontent.com/marvell-iot/aws_starter_sdk_wiki_images/master/PinMap.png) </a>
 
+(click image to zoom)
 ### Header 2
 To the left of the SoC
 
