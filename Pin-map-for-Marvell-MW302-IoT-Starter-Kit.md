@@ -1,3 +1,5 @@
+**NOTE** : The Starter Kit Board is 3.3v tolerant. If you are using a 5v sensor or module, please make sure that you shift down the voltage levels using a resistances or a level-shifter IC. **5v input can damage the module**.
+
 <a href = "https://raw.githubusercontent.com/marvell-iot/aws_starter_sdk_wiki_images/master/PinMap.png"> ![PinMap](https://raw.githubusercontent.com/marvell-iot/aws_starter_sdk_wiki_images/master/PinMap.png) </a>
 
 (click image to zoom)
