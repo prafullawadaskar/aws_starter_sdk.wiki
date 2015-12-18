@@ -14,7 +14,7 @@ $ cd aws_starter_sdk
 $ sudo wmsdk/tools/OpenOCD/flash.py -f /path/to/flash.blob
 $ sudo wmsdk/tools/OpenOCD/flash.py -r
 ```
-* The aws_starter demo blob consists of application firmware and other components like bootloader, wifi firmware etc.
+* The aws_starter demo blob consists of application firmware and other components like bootloader, Wi-Fi firmware etc.
 * When application developer needs to flash the new or modified application, he can directly flash application firmware using following steps:
 ```
 $ cd aws_starter_sdk
