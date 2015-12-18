@@ -12,5 +12,17 @@ $ git clone https://github.com/marvell-iot/aws_starter_sdk.git
 ```
 $ cd aws_starter_sdk
 $ sudo wmsdk/tools/OpenOCD/flash.py -f /path/to/flash.blob
+$ sudo wmsdk/tools/OpenOCD/flash.py -r
 ```
-* Disconnect the starter kit from the PC and you can proceed to the next section.
+* The aws_starter demo blob consists of application firmware and other components like bootloader, wifi firmware etc.
+* When application developer needs to flash the new or modified application, he can directly flash application firmware using following steps:
+```
+$ cd aws_starter_sdk
+$ sudo wmsdk/tools/OpenOCD/flash.py --mcufw /path/to/<application name>.bin
+$ sudo wmsdk/tools/OpenOCD/flash.py -r
+```
+* Also, one can directly load application firmware into the SRAM of the micro-controller using following steps:
+```
+$ cd aws_starter_sdk
+$ sudo wmsdk/tools/OpenOCD/ramload.py /path/to/<application name>.axf
+```
