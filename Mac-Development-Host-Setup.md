@@ -38,6 +38,7 @@ $ sudo kextunload -p -b com.apple.driver.AppleUSBFTDI
 $ sudo kextutil -b com.apple.driver.AppleUSBFTDI -p AppleUSBEFTDI-6010-1
 ```
 * To verify that the unload has worked, rerun the ```ls``` command. You should now see only one ```usbserial``` device
+* **NOTE** : You should not have to run this after disconnecting and connecting the board again. You will have to run this after a reboot.
 ```
 $ ls -l  /dev/tty.usbserial*
 crw-rw-rw-  1 root  wheel   18,  10 Nov 17 09:56 /dev/tty.usbserial-142B
