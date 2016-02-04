@@ -1,12 +1,12 @@
 # Overview:
 Welcome to Marvell's AWS IoT Starter Kit to Interface Grove Sensors
-This documents is a quick start guide that helps to setup Grove sensors to work with Marvell's AWS IoT Start Kit to report the sensor data to AWS cloud
+This documents is a quick start guide that helps to setup Grove sensors to work with Marvell's AWS IoT Starter Kit to report the sensor data to AWS cloud
 
 # H/W Needed:
 1. [Marvell MW302 IoT Starter Kit Powered by AWS](http://www.amazon.com/Marvell-MW302-IoT-Starter-Powered/dp/B0168DLQHI)
-This is the main board to which All sensors need to interface
+This is the main board to which all sensors need to be interfaced
 1. [BASE-SHILD: Base Shield V2](http://www.seeedstudio.com/depot/Base-Shield-V2-p-1378.html)
-Since the connector used on the Marvell's IoT StartKit Board is different than that of the interface provided on Grove Sensors, this board is used, it offers easy connections to the multiple sensors
+Since the connector used on the Marvell's IoT Starter Kit Board is different than that of the interface provided on Grove Sensors, this board is used, it offers easy connections to the multiple sensors
 1. [SEN_TEMPR: Grove - Temperature Sensor](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor)
 1. [SEN_LIGHT: Grove - Light Sensor](http://www.seeedstudio.com/depot/Grove-Light-Sensor-p-746.html)
 1. [SEN_PRESSURE: Grove - Barometer Sensor (BMP180)](http://www.seeedstudio.com/depot/Grove-Barometer-Sensor-BMP180-p-1840.html)
