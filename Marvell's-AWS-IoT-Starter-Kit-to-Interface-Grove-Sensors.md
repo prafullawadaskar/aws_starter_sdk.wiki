@@ -4,15 +4,22 @@ This documents is a quick start guide that helps to setup Grove sensors to work 
 
 # H/W Needed:
 1. [Marvell MW302 IoT Starter Kit Powered by AWS](http://www.amazon.com/Marvell-MW302-IoT-Starter-Powered/dp/B0168DLQHI)
-This is the main board to which all sensors need to be interfaced
+This is the main board to which all sensors need to be interfaced![](http://www.marvell.com/microcontrollers/assets/MW302_Kit-sm1.jpg)
 1. [BASE-SHILD: Base Shield V2](http://www.seeedstudio.com/depot/Base-Shield-V2-p-1378.html)
 Since the connector used on the Marvell's IoT Starter Kit Board is different than that of the interface provided on Grove Sensors, this board is used, it offers easy connections to the multiple sensors
+![](http://www.seeedstudio.com/depot/bmz_cache/b/b8312e50059ec7b2f092ac35939228d3.image.530x397.jpg)
 1. [SEN_TEMPR: Grove - Temperature Sensor](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor)
+![](http://www.seeedstudio.com/wiki/images/thumb/5/5f/Grove_Temperature_Sensor_View.jpg/400px-Grove_Temperature_Sensor_View.jpg)
 1. [SEN_LIGHT: Grove - Light Sensor](http://www.seeedstudio.com/depot/Grove-Light-Sensor-p-746.html)
+![](http://www.seeedstudio.com/depot/bmz_cache/5/50c9335f5cd4e14991d9c4d91b133f3d.image.530x397.jpg)
 1. [SEN_PRESSURE: Grove - Barometer Sensor (BMP180)](http://www.seeedstudio.com/depot/Grove-Barometer-Sensor-BMP180-p-1840.html)
+![](http://www.seeedstudio.com/depot/bmz_cache/0/086c36df006cbb637a4b43c1ee5306d7.image.530x397.jpg)
 1. [SEN_TH: Grove - Temp&Humi Sensor (SKU: 101020011)](http://www.seeedstudio.com/depot/Grove-TempHumi-Sensor-p-745.html)
+![](http://www.seeedstudio.com/depot/bmz_cache/d/d745a935d51fa933d46a8afa5a332482.image.530x397.jpg)
 1. [SEN_CO2: Grove - CO2 Sensor](http://www.seeedstudio.com/depot/Grove-CO2-Sensor-p-1863.html)
+![](http://www.seeedstudio.com/wiki/images/thumb/b/b2/Grove_CO2_Sensor.jpg/400px-Grove_CO2_Sensor.jpg)
 1. [SEN_GAS: Grove - Gas Sensor (MQ9)](http://www.seeedstudio.com/depot/Grove-Gas-SensorMQ9-p-1419.html)
+![](http://www.seeedstudio.com/depot/bmz_cache/9/9002cd3872e317a8b360e3b9dd97abf0.image.530x397.jpg)
  
 # Connection Setup:
 ## Connecting Sensors to the Base Shield:
