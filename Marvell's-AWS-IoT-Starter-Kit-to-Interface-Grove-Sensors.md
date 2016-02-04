@@ -30,6 +30,8 @@ Since the connector used on the Marvell's IoT Starter Kit Board is different tha
 1. Connect a Sensor SEN_TH to the D4 Socket on Base Shield
 1. Connect a Sensor SEN_CO2 to the UART Socket on Base Shield
 
+![](http://s14.postimg.org/516qk5trl/IMG_20160204_192608.jpg)
+
 ## Connecting Base Shield to the MW300_RD board:
 1. Connect a 3.3V from MW300_RD:HD4:Pin2 to BASE-SHIELD:J17:Pin5(3.3V)
 1. Connect a GND from MW300_RD:HD4:Pin6 to BASE-SHIELD:J17:Pin2(GND)
@@ -42,6 +44,8 @@ Since the connector used on the Marvell's IoT Starter Kit Board is different tha
 1. Connect a UART2_RXD(IO-48) from MW300_RD:HD4:Pin21 to BASE-SHIELD:J20:Pin2(TX)
 1. Connect a 1WIRE(IO-00) from MW300_RD:HD4:Pin5 to BASE-SHIELD:J20:Pin5(D4)
 1. Please make sure connections are firm and there are no loose contacts
+
+![](http://s28.postimg.org/5qlzqblnh/IMG_20160204_192707.jpg)
 
 ## Connecting MW300_RD to the Host:
 1. Connect MW300_RD board to the Linux host using USB-Mini cable to the JTAG-UART USB interface on the MW300_RD board
