@@ -39,11 +39,50 @@ Since the connector used on the Marvell's IoT StartKit Board is different than t
 ## Connecting MW300_RD to the Host:
 1. Connect MW300_RD board to the Linux host using USB-Mini cable to the JTAG-UART USB interface on the MW300_RD board
 1. This will power up the board, Please validate LED on BASE Shield (green) glows, if it doesn’t then check the power switch on the Base Shield board is toward 3.3V
-1. Get the Marvell AWS-IoT-Kit Source code with sensor support from github using below command:
->   git clone https://github.com/prafullawadaskar/aws_starter_sdk.git
-1. Building and flashing instruction for AWS-IoT s/s can be found here https://github.com/marvell-iot/aws_starter_sdk/wiki
+
+# Preparing the Marvell AWS-IoT-Kit Source code with sensor support
+git pull it directly from github using below command:
+
+                 git clone https://github.com/prafullawadaskar/aws_starter_sdk.git
+
+# Building Firmware binaries with Grove sensor support
+1. Once you git gull the source, switch to the folder
+
+                 cd aws_starter_sdk
+
+1. Clean the project
+
+                 make clean
+
+1. Build the firmware for all sensor support
+
+                 make SEN_OCC=y SEN_CO2=y SEN_GAS=y SEN_PRESSURE=y SEN_LIGHT=y SEN_TEMPR=y
+
+you can customize your build for selecting few of them, for ex: CO2 and Gas Sensors are 5V operated, so let's say if you with to build the firmware only for them then you should use-
+
+                 make SEN_CO2=y SEN_GAS=y
+
+1. As a result of successful build, you will get binaries to flash on the board.
+
+# Flashing firmware binaries on Marvell MW302 IoT Starter Kit
+1. download the flash image [aws_starter_sdk-2015_11_04.blob](https://github.com/marvell-iot/aws_starter_sdk/releases/download/2015_12_08/aws_starter_sdk-2015_12_08.blob)
+
+1. Flash it on the board using below process
+
+                ./wmsdk/tools/OpenOCD/flash.py -f aws_starter_sdk-2015_12_08.blob
+
+2. Then flash newly build firmware on the top of it
+
+                ./wmsdk/tools/OpenOCD/flash.py --mcufw ./bin/mw302_rd/aws_starter_demo.bin
+
+3. Reboot or Re-power the board, you will find Orange LED flashing on the board slowly, this indicates board is now ready to use
+
+## Configuring the board for AWS IoT Connectivity
+Follow the documentation [here](https://github.com/marvell-iot/aws_starter_sdk/wiki) to setup your AWS account, IOT things and Setting up the kit to establish connection.
+
+Once the successful connection is established with the AWS IoT Infrastructure, the sensors will start pushing the information to the cloud.
 
 ## Executing and testing the results
-1. Once you flashed the new binaries on the board, hook up any serial console (like minicom, or hyperterminal ) to see the debug logs from the board.
-1. Reset the board and you will see the sensors events being generated and posted to the AWS cloud.
+1. Once you flashed the new binaries on the board, hook up any serial console (like minicom, or hyperterminal ) to see the debug logs from the board (Serial Port Configuration:115200/8N1).
+1. Reset the board and you will see the sensors events being generated and posted to the AWS cloud on your debug console.
 1. Please note that scanning a sensor and sending a relevant data to the AWS cloud will be only done if your board is successfully connected to the AWS cloud
