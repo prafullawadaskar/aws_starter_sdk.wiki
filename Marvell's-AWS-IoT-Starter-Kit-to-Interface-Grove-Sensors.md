@@ -201,4 +201,4 @@ You can create such pair of file for each driver to be supported, the sample cod
 There are few Grove sensor already supported in the SDK, you can find them [here](https://github.com/prafullawadaskar/aws_starter_sdk/tree/master/wmsdk/external/sensors/src/grove).
 
 ### Support
-The support is available on email or chat at github
+The support is available on email or chat at github (https://github.com/marvell-iot)
