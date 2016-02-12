@@ -7,8 +7,10 @@ This documents is a quick start guide that helps to setup Grove sensors to work 
 This is the main board Powered by AWS IoT is available for sale globally on Amazon.com. All the sensors need to be interfaced to this board.
 
 ![](http://www.marvell.com/microcontrollers/assets/MW302_Kit-sm1.jpg)
+
 ### [BASE-SHILD: Base Shield V2](http://www.seeedstudio.com/depot/Base-Shield-V2-p-1378.html)
 Since the connector used on the Marvell's IoT Starter Kit Board is different than that of the interface provided on Grove Sensors, this board is used, it offers easy connections to the multiple sensors
+
 ![](http://www.seeedstudio.com/depot/bmz_cache/b/b8312e50059ec7b2f092ac35939228d3.image.530x397.jpg)
 
 ### [Jumper Wires M/F](https://www.sparkfun.com/products/9385)
@@ -133,6 +135,12 @@ Please refer **Working with Thing Shadows (Simulating an app)** Section in the [
 ### Marvell AWS IoT STARTER SDK:
 Developers can get started with the [Marvell AWS IoT Starter SDK](https://github.com/marvell-iot/aws_starter_sdk) available at github. The starter SDK will allow developers to quickly prototype their IoT device concept by using the IO interfaces available on the development kit. The SDK includes libraries to connect the kit to a Wi-Fi network and then establish a secure, bi-directional communication to the AWS cloud and interface to the various IoT related services offered by AWS
 
+#### What is the sample app? What does the sample app do?
+**Sample app** are simple applications provided in the Marvell AWS IoT STARTER SDK, that helps developers to understand how to use available H/W IPs on MW300 development platform. There are several apps bundled with the SDK including **aws_starter_demo**. Sample app explains/helps how to crate a custom applications for specific need using different software features provided in the SDK
+
+#### How do you use it with AWS IoT Service?
+**aws_starter_demo** is one of the app bundled in the SDK that can be used to connect a device "Thing" to the AWS-IoT Cloud infrastructure through WiFi communication channel through MW300. You can find more detailed documentation on this [here](https://github.com/marvell-iot/aws_starter_sdk/wiki)
+ 
 ## System Architecture for Sensor Interface
 [AWS-IoT](http://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html) provides a standard framework to exchange the event notification across the devices through cloud. you can find more information about AWS IoT System architecture [here](http://docs.aws.amazon.com/iot/latest/developerguide/aws-iot-how-it-works.html). [Marvell AWS IoT STARTER SDK](https://github.com/marvell-iot/aws_starter_sdk) provides sample applications that may help you to understand how to handle H/W IPs of MW300 like UART, GPIOS, I2C, SPI to communicate with sensor hardware. It also contains sample application to post the push button sensory events to the AWS cloud. It contains all necessary software for MW300 to build, debug and flash your custom application on the target board. More details on this can be found [here](https://github.com/marvell-iot/aws_starter_sdk/wiki)
 
