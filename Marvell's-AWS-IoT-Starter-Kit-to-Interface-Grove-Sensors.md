@@ -2,48 +2,59 @@
 Welcome to Marvell's AWS IoT Starter Kit to Interface Grove Sensors
 This documents is a quick start guide that helps to setup Grove sensors to work with Marvell's AWS IoT Starter Kit to report the sensor data to AWS cloud
 
-# H/W Needed:
+# H/W Overview:
 1. [Marvell MW302 IoT Starter Kit Powered by AWS](http://www.amazon.com/Marvell-MW302-IoT-Starter-Powered/dp/B0168DLQHI)
 This is the main board to which all sensors need to be interfaced![](http://www.marvell.com/microcontrollers/assets/MW302_Kit-sm1.jpg)
 1. [BASE-SHILD: Base Shield V2](http://www.seeedstudio.com/depot/Base-Shield-V2-p-1378.html)
 Since the connector used on the Marvell's IoT Starter Kit Board is different than that of the interface provided on Grove Sensors, this board is used, it offers easy connections to the multiple sensors
 ![](http://www.seeedstudio.com/depot/bmz_cache/b/b8312e50059ec7b2f092ac35939228d3.image.530x397.jpg)
-1. [SEN_TEMPR: Grove - Temperature Sensor](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor)
-![](http://www.seeedstudio.com/wiki/images/thumb/5/5f/Grove_Temperature_Sensor_View.jpg/400px-Grove_Temperature_Sensor_View.jpg)
-1. [SEN_LIGHT: Grove - Light Sensor](http://www.seeedstudio.com/depot/Grove-Light-Sensor-p-746.html)
-![](http://www.seeedstudio.com/depot/bmz_cache/5/50c9335f5cd4e14991d9c4d91b133f3d.image.530x397.jpg)
-1. [SEN_PRESSURE: Grove - Barometer Sensor (BMP180)](http://www.seeedstudio.com/depot/Grove-Barometer-Sensor-BMP180-p-1840.html)
-![](http://www.seeedstudio.com/depot/bmz_cache/0/086c36df006cbb637a4b43c1ee5306d7.image.530x397.jpg)
-1. [SEN_TH: Grove - Temp&Humi Sensor (SKU: 101020011)](http://www.seeedstudio.com/depot/Grove-TempHumi-Sensor-p-745.html)
-![](http://www.seeedstudio.com/depot/bmz_cache/d/d745a935d51fa933d46a8afa5a332482.image.530x397.jpg)
-1. [SEN_CO2: Grove - CO2 Sensor](http://www.seeedstudio.com/depot/Grove-CO2-Sensor-p-1863.html)
-![](http://www.seeedstudio.com/wiki/images/thumb/b/b2/Grove_CO2_Sensor.jpg/400px-Grove_CO2_Sensor.jpg)
-1. [SEN_GAS: Grove - Gas Sensor (MQ9)](http://www.seeedstudio.com/depot/Grove-Gas-SensorMQ9-p-1419.html)
-![](http://www.seeedstudio.com/depot/bmz_cache/9/9002cd3872e317a8b360e3b9dd97abf0.image.530x397.jpg)
- 
+1. [Jumper Wires M/F](https://www.sparkfun.com/products/9385)
+You will need these jumper wires to connect signals from MW300 board to the BASE Shield
+1. [Grove Sensors](http://www.seeedstudio.com/wiki/GROVE_System#Environmental_Monitoring)
+
+| S.N. | Grove Sensor | Image | Datasheet | Wiki |
+| ---- | --- | --- | --- | --- |
+| 1. | [Grove - Barometer Sensor (BMP180)](http://www.seeedstudio.com/depot/Grove-Barometer-Sensor-BMP180-p-1840.html) | ![](http://www.seeedstudio.com/depot/bmz_cache/0/086c36df006cbb637a4b43c1ee5306d7.image.200x150.jpg) | [Datasheet](http://www.seeedstudio.com/wiki/images/7/7e/BMP180.pdf) | [WiKi](http://www.seeedstudio.com/wiki/Grove_-_Barometer_Sensor_(BMP180)) |
+| 2. | [Grove - Temp&Humi Sensor](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor) | ![](http://www.seeedstudio.com/wiki/images/thumb/2/2d/Temp_and_Humi_Sensor.jpg/200px-Temp_and_Humi_Sensor.jpg) | Datasheet | WiKi |
+| 3. | [Grove - CO2 Sensor](http://www.seeedstudio.com/depot/Grove-CO2-Sensor-p-1863.html) | ![](http://www.seeedstudio.com/depot/bmz_cache/b/b5971e112839f4c413de827fdc420e24.image.200x150.jpg) | Datasheet | WiKi |
+| 4. | [Grove - Gas Sensor(MQ9)](http://www.seeedstudio.com/depot/Grove-Gas-SensorMQ9-p-1419.html) | ![](http://www.seeedstudio.com/wiki/images/thumb/d/db/Twig_-_Gas_Sensor%28MQ5%29.jpg/200px-Twig_-_Gas_Sensor%28MQ5%29.jpg) | Datasheet | WiKi |
+| 5. | [Grove - Light Sensor](http://www.seeedstudio.com/depot/Grove-Light-Sensor-p-746.html) | ![](http://www.seeedstudio.com/wiki/images/thumb/1/1c/Twig-Light.jpg/200px-Twig-Light.jpg) | Datasheet | WiKi |
+| 6. | [Grove - Temperature Sensor V1.2](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor_V1.2) | ![](http://www.seeedstudio.com/wiki/images/thumb/6/6e/Bgtemp1.jpg/200px-Bgtemp1.jpg) | [Datasheet](http://www.seeedstudio.com/wiki/images/a/a1/NCP18WF104F03RC.pdf) | [WiKi](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor_V1.2) |
+
 # Connection Setup:
 ## Connecting Sensors to the Base Shield:
-1. Connect a Sensor SEN_TMPR to the A0 Socket on Base Shield
-1. Connect a Sensor SEN_LIGHT to the A2 Socket on Base Shield
-1. Connect a Sensor SEN_GAS to the A3 Socket on Base Shield
-1. Connect a Sensor SEN_PRESSURE to the any one of I2C Socket on Base Shield
-1. Connect a Sensor SEN_TH to the D4 Socket on Base Shield
-1. Connect a Sensor SEN_CO2 to the UART Socket on Base Shield
+
+| S.N. | Grove Sensor | Socket on the Base Shield |
+| ---- | --- | ---|
+| 1. | Grove - Barometer Sensor (BMP180) | Connect on any of I2C socket |
+| 2. | Grove - Temp&Humi Sensor | Connect on D4 socket |
+| 3. | Grove - CO2 Sensor | Connect on UART socket |
+| 4. | Grove - Gas Sensor(MQ9) | Connect on A3 socket |
+| 5. | Grove - Light Sensor | Connect on A2 socket |
+| 6. | Grove - Temperature Sensor | Connect on A0 socket |
+
+Below picture show all the sensors connected to the Base Shield
 
 ![](http://s14.postimg.org/516qk5trl/IMG_20160204_192608.jpg)
 
 ## Connecting Base Shield to the MW300_RD board:
-1. Connect a 3.3V from MW300_RD:HD4:Pin2 to BASE-SHIELD:J17:Pin5(3.3V)
-1. Connect a GND from MW300_RD:HD4:Pin6 to BASE-SHIELD:J17:Pin2(GND)
-1. Connect a GPIO42(IO-42) from MW300_RD:HD4:Pin27 to BASE-SHIELD:J18:Pin2(Analog-1)
-1. Connect a GPIO43(IO-43) from MW300_RD:HD4:Pin29 to BASE-SHIELD:J18:Pin3(Analog-2)
-1. Connect a GPIO47(IO-47) from MW300_RD:HD4:Pin25 to BASE-SHIELD:J18:Pin4(Analog-3)
-1. Connect a SDA(IO-04) from MW300_RD:HD2:Pin3 to BASE-SHIELD:J19:Pin9(SDA)
-1. Connect a SCL(IO-05) from MW300_RD:HD2:Pin5 to BASE-SHIELD:J19:Pin10(SCL)
-1. Connect a UART2_TXD(IO-49) from MW300_RD:HD4:Pin23 to BASE-SHIELD:J20:Pin1(RX)
-1. Connect a UART2_RXD(IO-48) from MW300_RD:HD4:Pin21 to BASE-SHIELD:J20:Pin2(TX)
-1. Connect a 1WIRE(IO-00) from MW300_RD:HD4:Pin5 to BASE-SHIELD:J20:Pin5(D4)
-1. Please make sure connections are firm and there are no loose contacts
+
+| S.N. | Signal | HD2 Pin on MW300_RD | HD4 Pin on MW300_RD | Connection on the Base Shield |
+| ---- | --- | ---| --- | ---|
+| 1. | 3.3V |  | 2 | BASE-SHIELD:J17:Pin5(3.3V) |
+| 2. | 1WIRE(IO-00) |  | 5 | BASE-SHIELD:J20:Pin5(D4) |
+| 3. | GND |  | 6 | BASE-SHIELD:J17:Pin2(GND) | 
+| 4. | UART2_RXD(IO-48) |  | 21 | BASE-SHIELD:J20:Pin2(TX) |
+| 5. | UART2_TXD(IO-49) |  | 23 | BASE-SHIELD:J20:Pin1(RX) |
+| 6. | GPIO47(IO-47) |  | 25 | BASE-SHIELD:J18:Pin4(Analog-3) |
+| 7. | GPIO42(IO-42) |  | 27 | BASE-SHIELD:J18:Pin2(Analog-1) |
+| 8. | GPIO43(IO-43) |  | 29 | BASE-SHIELD:J18:Pin3(Analog-2) |
+| 9. | SDA(IO-04) | 3 |  | BASE-SHIELD:J19:Pin9(SDA) |
+| 10. | SCL(IO-05) | 5 |  | BASE-SHIELD:J19:Pin19(SCL) |
+
+**_Please make sure connections are firm and there are no loose contacts_**
+
+Below picture gives brief idea about how to do connections
 
 ![](http://s28.postimg.org/5qlzqblnh/IMG_20160204_192707.jpg)
 
