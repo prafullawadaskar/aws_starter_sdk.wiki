@@ -202,3 +202,6 @@ There are few Grove sensor already supported in the SDK, you can find them [here
 
 ### Support
 The support is available on email or chat at github (https://github.com/marvell-iot)
+
+### TODO List
+1. Low Level Drivers for Light sensor, NTC based temperature sensors and Gas sensors are interfaced on ADC channels, and those needs calibration for desired level of accuracy for the readings which are not done in the current implementation. This need to be addressed with some reference source for cross verification.
