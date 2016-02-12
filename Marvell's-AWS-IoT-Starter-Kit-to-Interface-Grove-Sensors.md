@@ -129,6 +129,10 @@ Power up the MW300_RD board using any of the power supply option provided on the
 Please refer **Working with Thing Shadows (Simulating an app)** Section in the [Getting Started Guide](https://github.com/marvell-iot/aws_starter_sdk/wiki/Getting-Started-Guide)
 
 # Software Design and Architecture
+## Software
+### Marvell AWS IoT STARTER SDK:
+Developers can get started with the [Marvell AWS IoT Starter SDK](https://github.com/marvell-iot/aws_starter_sdk) available at github. The starter SDK will allow developers to quickly prototype their IoT device concept by using the IO interfaces available on the development kit. The SDK includes libraries to connect the kit to a Wi-Fi network and then establish a secure, bi-directional communication to the AWS cloud and interface to the various IoT related services offered by AWS
+
 ## System Architecture for Sensor Interface
 [AWS-IoT](http://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html) provides a standard framework to exchange the event notification across the devices through cloud. you can find more information about AWS IoT System architecture [here](http://docs.aws.amazon.com/iot/latest/developerguide/aws-iot-how-it-works.html). [Marvell AWS IoT STARTER SDK](https://github.com/marvell-iot/aws_starter_sdk) provides sample applications that may help you to understand how to handle H/W IPs of MW300 like UART, GPIOS, I2C, SPI to communicate with sensor hardware. It also contains sample application to post the push button sensory events to the AWS cloud. It contains all necessary software for MW300 to build, debug and flash your custom application on the target board. More details on this can be found [here](https://github.com/marvell-iot/aws_starter_sdk/wiki)
 
@@ -146,8 +150,9 @@ Each sensor is different of its kind and is a transducer that converts sensory i
 | 2. | int sensor_event_register(struct sensor_info *sevnt) | This API is used to register Sensor Low Level Driver with the Sensor interface layer, for each sensor to be supported their must be one register call |
 | 3. | int sensor_msg_construct(char *src, char*dest, int len) | Generally this API is called from the **Publish thing state to shadow** context of AWS IoT application. If there is a diff observed between two successive sensor readings, a JSON object will be constructed to post over AWS-IoT Cloud | 
 | 4. | void sensor_inputs_scan(void) | This API is used to perform Sensor Scan operation, all the registered sensors will be scanned in a sequence |
+| 5. | int sensor_event_unregister(struct sensor_info *sevnt) | Not implemented, reserved for future use cases |
 
-##### Sensor Low level Driver
+### Sensor Low level Driver
 The interface is very flexible so that you can register multiple sensors seamlessly to initialize, scan and report multiple sensory events using JSON object. It also provides an abstraction layer for Sensor Low Level Driver and rest of the software for better code management.
 
 In brief, a sensor developer should only worry and focus on the sensor development and achieving desired accuracy and he should just delegate all communication related dependencies and handling to the upper layers. 
@@ -156,40 +161,36 @@ In brief, a sensor developer should only worry and focus on the sensor developme
 
 #### Sensor Low Level Driver Data structure
 
-`/* Struct to hold each sensor event data */`
-`struct sensor_info {`
-	`char event_curr_value[64];`
-	`char event_prev_value[64];`
-	`char *property; /*JSON Name of event */`
-	`/* Sensor Low Level Driver Interfacing APIs */ `
-	`int (*init)(struct sensor_info *sevent);`
-	`int (*write)(struct sensor_info *sevent);`
-	`int (*read)(struct sensor_info *sevent);`
-	`int (*exit)(struct sensor_info *sevent);`
-	`struct sensor_info *next;`
-`};`
+                 `/* Struct to hold each sensor event data */`
+                 `struct sensor_info {`
+                 	`char event_curr_value[64];`
+                 	`char event_prev_value[64];`
+                 	`char *property; /*JSON Name of event */`
+                 	`/* Sensor Low Level Driver Interfacing APIs */ `
+                 	`int (*init)(struct sensor_info *sevent);`
+                 	`int (*read)(struct sensor_info *sevent);`
+                 	`int (*write)(struct sensor_info *sevent);`
+                 	`int (*exit)(struct sensor_info *sevent);`
+                 	`struct sensor_info *next;`
+                 `};`
 
 #### Sensor Low Level Driver APIs
-
+Sensor Low Level Driver Data structure provides a call back mechanism through function points to be executed by Sensor Interface Layer whenever is needed
+ 
 | S.N. | API | Description |
 | ---- | --- | ---| --- | ---|
-| 1. | int sensor_drv_init(void) | This API need to called once during initialization by the application layer |
-| 2. | int sensor_event_register(struct sensor_info *sevnt) | This API is used to register Sensor Low Level Driver with the Sensor interface layer, for each sensor to be supported their must be one register call |
-| 3. | int sensor_msg_construct(char *src, char*dest, int len) | Generally this API is called from the **Publish thing state to shadow** context of AWS IoT application. If there is a diff observed between two successive sensor readings, a JSON object will be constructed to post over AWS-IoT Cloud | 
-| 4. | void sensor_inputs_scan(void) | This API is used to perform Sensor Scan operation, all the registered sensors will be scanned in a sequence |
+| 1. | int (*init)(struct sensor_info *sevent) | This is a callback function, will be executed by the Sensor Interface Layer in the context of sensor_event_register API, All H/W initialization to be performed in this callback |
+| 2. | int (*read)(struct sensor_info *sevent) | This is a callback function, will be executed by the Sensor Interface Layer in the context of sensor_inputs_scan operation, generally sensor is polled through this API to read it's value periodically |
+| 3. | int (*write)(struct sensor_info *sevent) | Reserved for future use cases | 
+| 4. | int (*exit)(struct sensor_info *sevent) | Reserved for future use cases |
 
 You can create such pair of file for each driver to be supported, the sample code templates are as below.
-sensor_template_drv.c
-sensor_template_drv.h
+
+[sensor_template_drv.c](https://github.com/prafullawadaskar/aws_starter_sdk/tree/master/wmsdk/external/sensors/src/sensor_template_drv.c)
+
+[sensor_template_drv.h](https://github.com/prafullawadaskar/aws_starter_sdk/tree/master/wmsdk/external/sensors/incl/sensor_template_drv.c)
 
 There are few Grove sensor already supported in the SDK, you can find them [here](https://github.com/prafullawadaskar/aws_starter_sdk/tree/master/wmsdk/external/sensors/src/grove).
-
-## Software
-### Marvell AWS IoT STARTER SDK:
-Developers can get started with the [Marvell AWS IoT Starter SDK](https://github.com/marvell-iot/aws_starter_sdk) available at github. The starter SDK will allow developers to quickly prototype their IoT device concept by using the IO interfaces available on the development kit. The SDK includes libraries to connect the kit to a Wi-Fi network and then establish a secure, bi-directional communication to the AWS cloud and interface to the various IoT related services offered by AWS
-
-### Marvell's AWS IoT Starter Kit to Interface Grove Sensors
-This is a short [quick start guide](https://github.com/prafullawadaskar/aws_starter_sdk/wiki/Marvell's-AWS-IoT-Starter-Kit-to-Interface-Grove-Sensors) that helps to setup Grove sensors to work with Marvell's AWS IoT Starter Kit to report the sensor data to AWS cloud
 
 ### Support
 The support is available on email or chat at github
