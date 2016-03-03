@@ -128,6 +128,14 @@ Power up the MW300_RD board using any of the power supply option provided on the
 1. Re-Power up or Reset the board, this will reboot the system and you will see the sensors events being generated and posted to the AWS cloud on your debug console.
 1. Please note that scanning a sensor and sending a relevant data to the AWS cloud will be only done if your board is successfully connected to the AWS cloud
 1. Using debug console you can see what data is being generated and posted to the AWS cloud
+1. Below are sample test results those are captured from the debug console for your reference
+
+* [Test log for ADC based Temperature Sensor (make SEN_TEMPR=y)](http://s000.tinyupload.com/?file_id=05823520305774658906)
+* [Test log for ADC based Light Sensor (make SEN_LIGHT=y)](http://s000.tinyupload.com/?file_id=03962066528218263080)
+* [Test log for ADC based Gas Sensor (make SEN_GAS=y)](http://s000.tinyupload.com/?file_id=00512649497357702662)
+* [Test log for I2C based Pressure Sensor (make SEN_PRESSURE=y)](http://s000.tinyupload.com/?file_id=04818343977242733060)
+* [Test log for UART based CO2 Sensor (make SEN_CO2=y)](http://s000.tinyupload.com/?file_id=03351349396714574498)
+* [Test log for 1WIRE Protocol based Temperature&Humidity Sensor (make SEN_TH=y)](http://s000.tinyupload.com/?file_id=50250452625542871097)
 
 #### Seeing the results on AWS IoT
 Please refer **Working with Thing Shadows (Simulating an app)** Section in the [Getting Started Guide](https://github.com/marvell-iot/aws_starter_sdk/wiki/Getting-Started-Guide)
