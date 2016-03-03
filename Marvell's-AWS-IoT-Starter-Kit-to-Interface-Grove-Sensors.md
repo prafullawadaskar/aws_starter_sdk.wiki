@@ -60,6 +60,8 @@ Below picture show all the sensors connected to the Base Shield
 | 9. | SDA (IO-04) | 3 |  | BASE-SHIELD:J19:Pin9(SDA) |
 | 10. | SCL (IO-05) | 5 |  | BASE-SHIELD:J19:Pin19(SCL) |
 
+![](http://s18.postimg.org/sopstskhl/BS_MW300_RD_Con_Diag.jpg)
+
 **_Please make sure connections are firm and there are no loose contacts_**
 
 Below picture gives brief idea about how to do connections
