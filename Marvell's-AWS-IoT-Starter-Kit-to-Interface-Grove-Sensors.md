@@ -28,6 +28,7 @@ You will need these jumper wires to connect signals from MW300 board to the BASE
 | 4. | [Grove - Gas Sensor(MQ9)](http://www.seeedstudio.com/depot/Grove-Gas-SensorMQ9-p-1419.html) | ![](http://www.seeedstudio.com/wiki/images/thumb/d/db/Twig_-_Gas_Sensor%28MQ5%29.jpg/200px-Twig_-_Gas_Sensor%28MQ5%29.jpg) | Datasheet | WiKi |
 | 5. | [Grove - Light Sensor](http://www.seeedstudio.com/depot/Grove-Light-Sensor-p-746.html) | ![](http://www.seeedstudio.com/wiki/images/thumb/1/1c/Twig-Light.jpg/200px-Twig-Light.jpg) | Datasheet | WiKi |
 | 6. | [Grove - Temperature Sensor V1.2](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor_V1.2) | ![](http://www.seeedstudio.com/wiki/images/thumb/6/6e/Bgtemp1.jpg/200px-Bgtemp1.jpg) | [Datasheet](http://www.seeedstudio.com/wiki/images/a/a1/NCP18WF104F03RC.pdf) | [WiKi](http://www.seeedstudio.com/wiki/Grove_-_Temperature_Sensor_V1.2) |
+| 7. | [Grove_-_3-Axis_Digital_Accelerometer(±1.5g)](http://www.seeedstudio.com/depot/twig-3axis-accelerometer-p-765.html?cPath=144_146) | ![](http://www.seeedstudio.com/wiki/images/thumb/b/bb/3_aix_acc.jpg/200px-3_aix_acc.jpg) | [Datasheet](http://garden.seeedstudio.com/images/e/ee/MMA7660FC.pdf) | [WiKi](http://www.seeedstudio.com/wiki/Grove_-_3-Axis_Digital_Accelerometer(%C2%B11.5g)) |
 
 # Assembling the Hardware
 ### Connecting Sensors to the Base Shield
@@ -40,6 +41,7 @@ You will need these jumper wires to connect signals from MW300 board to the BASE
 | 4. | Grove - Gas Sensor(MQ9) | Connect on A3 socket |
 | 5. | Grove - Light Sensor | Connect on A2 socket |
 | 6. | Grove - Temperature Sensor | Connect on A0 socket |
+| 7. | Grove - 3-Axis_Digital_Accelerometer(±1.5g) | Connect on any of I2C socket |
 
 Below picture show all the sensors connected to the Base Shield
 
@@ -134,6 +136,7 @@ Power up the MW300_RD board using any of the power supply option provided on the
 * [Test log for ADC based Light Sensor (make SEN_LIGHT=y)](http://s000.tinyupload.com/?file_id=03962066528218263080)
 * [Test log for ADC based Gas Sensor (make SEN_GAS=y)](http://s000.tinyupload.com/?file_id=00512649497357702662)
 * [Test log for I2C based Pressure Sensor (make SEN_PRESSURE=y)](http://s000.tinyupload.com/?file_id=04818343977242733060)
+* [Test log for I2C based 3-Axis_Digital_Accelerometer Sensor (make SEN_ACC=y)](http://s000.tinyupload.com/?file_id=05905979737430672832)
 * [Test log for UART based CO2 Sensor (make SEN_CO2=y)](http://s000.tinyupload.com/?file_id=03351349396714574498)
 * [Test log for 1WIRE Protocol based Temperature&Humidity Sensor (make SEN_TH=y)](http://s000.tinyupload.com/?file_id=50250452625542871097)
 
